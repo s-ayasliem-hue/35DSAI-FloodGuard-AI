@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph Data["Data Sources & Ingestion"]
+        A[Hydrological / Weather Data] --> B[Preprocessing & Profiling Pipeline]
+    end
+
+    subgraph Storage["Database Layer"]
+        B --> C[(PostGIS Database)]
+    end
+
+    subgraph ML["ML & Forecasting Pipeline"]
+        C --> D[Persistence Baseline]
+        C --> E[Seasonal Baseline]
+        C --> F[LightGBM Model]
+        C --> G[TFT + SHAP Explainability]
+    end
+
+    subgraph Backend["API Layer"]
+        D & E & F & G --> H[FastAPI Backend]
+    end
+
+    subgraph Frontend["Presentation Layer"]
+        H --> I[Next.js Dashboard]
+    end
